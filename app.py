@@ -108,7 +108,7 @@ def ask_claude(question):
             messages=messages,
             system=SYSTEM_PROMPT
         )
-return next(block.text for block in response.content if hasattr(block, "text"))
+     return next(block.text for block in response.content if hasattr(block, "text"))
 
 #streamlit interface
 
