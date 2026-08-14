@@ -1,6 +1,10 @@
 # battery-materials-tool
 AI-powered battery electrode materials natural language research assistant using the Materials Project API.
 
+*"Compare potassium and sodium materials in terms of energy density"*
+
+*"What are the most stable sodium electrodes?"*
+
 ## Why is this useful?
 
 When doing battery chemistry research, Claude has been invaluable to bounce ideas off of, recommend perspectives I hadn't previously considered, and point me towards papers filled with useful data. However, there's a reason I'm asking Claude to pull out papers for me and not just asking it data-focused questions myself. AI models tend to confidently hallucinate when asked for the actual numbers, and even if their data is accurate, it may be out of date - and there's no way to reliably check. Thus, instead of trusting the model's memory, this battery materials tool uses retrieval-augmented generation (RAG) applied to a real materials-science workflow: the AI is forced to fetch authoritative data before it answers, so it can't hallucinate material properties. All data is sourced directly from the Materials Project.
