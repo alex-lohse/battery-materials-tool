@@ -12,14 +12,14 @@ The app works in three parts: managing the data layer that you would typically h
 
 ### 1. The Data
    
-   A single function, 'fetch_electrode_materials(),' queries the Materials Project's insertion-electrode endpoint. It filters by working ion '(Li, Na, K, Ca, Mg, Al),' restricts to a realistic voltage window, sorts by the metric of interest, and returns a clean text summary of the top materials with their voltage, gravimetric capacity, energy density, and stability. When making this, I made sure I was able to do all of this manually first so that the AI isn't inventing anything; it's just increasing efficiency.
+   A single function, `fetch_electrode_materials()`, queries the Materials Project's insertion-electrode endpoint. It filters by working ion `(Li, Na, K, Ca, Mg, Al)`, restricts to a realistic voltage window, sorts by the metric of interest, and returns a clean text summary of the top materials with their voltage, gravimetric capacity, energy density, and stability. When making this, I made sure I was able to do all of this manually first so that the AI isn't inventing anything; it's just increasing efficiency.
 
 
 ### 2. Claude
    
-   Before any questions are asked, Claude is given a set of tools in 'fetch_electrode_materials()' which are linked to actual Materials Project functions and properties. These tools and definitions describe different areas of the raw Materials Project data for Claude so that it can make an informed decision on when and how to deploy these tools. Claude is also given a prompt to ensure that it is only fetching legitimate data results and that it is not misleading the user about semi-subjective properties such as stability.
+   Before any questions are asked, Claude is given a set of tools in `fetch_electrode_materials()` which are linked to actual Materials Project functions and properties. These tools and definitions describe different areas of the raw Materials Project data for Claude so that it can make an informed decision on when and how to deploy these tools. Claude is also given a prompt to ensure that it is only fetching legitimate data results and that it is not misleading the user about semi-subjective properties such as stability.
 
-   Then, when Claude is prompted, it considers the user's request and then makes as many calls to the Materials Project data as it needs to answer the question ('tool_use'). When it is done pulling the tools that it needs, it reconsiders the question with the actual data and then gives the user a natural language answer to their question supported with real data from the Materials Project.
+   Then, when Claude is prompted, it considers the user's request and then makes as many calls to the Materials Project data as it needs to answer the question (`tool_use`). When it is done pulling the tools that it needs, it reconsiders the question with the actual data and then gives the user a natural language answer to their question supported with real data from the Materials Project.
 
 
 ### 3. Streamlit
@@ -31,7 +31,7 @@ The app works in three parts: managing the data layer that you would typically h
 
 - **Python**
 - **Streamlit** — web interface
-- **Materials Project API** ('requests') — scientific data source
+- **Materials Project API** (`requests`) — scientific data source
 - **Anthropic Claude API** (tool use / function calling) — reasoning layer
 
 
