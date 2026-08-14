@@ -35,7 +35,7 @@ The app works in three parts: managing the data layer that you would typically h
 - **Anthropic Claude API** (tool use / function calling) — reasoning layer
 
 
-Skills demonstrated:
+## Skills demonstrated:
 
 - Integrating a third-party scientific REST API (auth, query params, field selection, sorting)
 - Implementing LLM tool use / function calling and an agentic loop
