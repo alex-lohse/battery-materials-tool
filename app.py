@@ -52,6 +52,9 @@ Values below 0.1 are stable, 0.1-0.2 are marginally stable, above 0.2 are unstab
 Always apply these thresholds when reasoning about stability."""
 
 
+def fmt(x, spec=".2f"):
+    return format(x, spec) if isinstance(x, (int, float)) else "N/A"
+
 def fetch_electrode_materials(working_ion, sort_by="energy_grav", limit=10):
     response = requests.get(
         f"{BASE_URL}/materials/insertion_electrodes/",
@@ -62,18 +65,21 @@ def fetch_electrode_materials(working_ion, sort_by="energy_grav", limit=10):
             "working_ion": working_ion,
             "average_voltage_min": 1.0,
             "average_voltage_max": 5.0,
-            "_sort_fields": f"-{sort_by}"
-        }
+            "_sort_fields": f"-{sort_by}",
+        },
     )
     data = response.json().get("data", [])
     if not data:
         return "No materials found."
     result = f"Found {len(data)} {working_ion} electrode materials:\n\n"
     for mat in data:
-        result += (f"  {mat['battery_id']}: voltage={mat['average_voltage']:.2f}V, "
-                   f"capacity={mat['capacity_grav']:.1f} mAh/g, "
-                   f"energy={mat['energy_grav']:.1f} Wh/kg, "
-                   f"stability={mat['stability_charge']}/{mat['stability_discharge']}\n")
+        result += (
+            f"  {mat.get('battery_id', '?')}: "
+            f"voltage={fmt(mat.get('average_voltage'))}V, "
+            f"capacity={fmt(mat.get('capacity_grav'), '.1f')} mAh/g, "
+            f"energy={fmt(mat.get('energy_grav'), '.1f')} Wh/kg, "
+            f"stability={mat.get('stability_charge', 'N/A')}/{mat.get('stability_discharge', 'N/A')}\n"
+        )
     return result
 
 def ask_claude(question):
